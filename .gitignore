@@ -1,0 +1,13 @@
+# Environment variables
+.env
+
+# MySQL data directory
+data/mysql/*
+!data/mysql/.gitkeep
+
+# Keep config directory structure but ignore logs
+data/config/*.log
+
+# Allow the custom config file
+!data/config/custom.cnf
+!data/config/.gitkeep

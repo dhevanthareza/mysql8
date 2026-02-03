@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: ${CONTAINER_NAME:-mysql8}
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-myapp}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ${DATA_DIR:-./data}/mysql:/var/lib/mysql
+      - ${DATA_DIR:-./data}/config:/etc/mysql/conf.d
+    networks:
+      - mysql-network
+
+networks:
+  mysql-network:
+    driver: bridge
